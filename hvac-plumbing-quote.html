@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProQuote — HVAC &amp; Plumbing Proposals</title>
+<style>
+:root {
+  --navy:        #1B3A6B;
+  --navy-dark:   #122a52;
+  --navy-mid:    #24508f;
+  --navy-light:  #2d64b3;
+  --white:       #ffffff;
+  --bg:          #f0f4f9;
+  --surface:     #ffffff;
+  --grey-50:     #f8fafc;
+  --grey-100:    #f1f5f9;
+  --grey-200:    #e2e8f0;
+  --grey-300:    #cbd5e1;
+  --grey-400:    #94a3b8;
+  --grey-600:    #475569;
+  --grey-800:    #1e293b;
+  --green:       #059669;
+  --red:         #dc2626;
+  --red-light:   #fee2e2;
+  --accent:      #0ea5e9;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:   0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+  --radius:      10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--grey-800);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── APP HEADER ─────────────────────────────────────────── */
+.app-header {
+  background: var(--navy);
+  color: #fff;
+  height: 62px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+
+.header-brand { display: flex; align-items: center; gap: 12px; }
+
+.header-brand-icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.header-brand-text h1 { font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+.header-brand-text p  { font-size: 11px; opacity: .6; margin-top: 1px; }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.save-status {
+  font-size: 11px;
+  color: rgba(255,255,255,.55);
+  display: flex; align-items: center; gap: 5px;
+  margin-right: 8px;
+}
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border: none; border-radius: 6px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  transition: background .14s, transform .1s, box-shadow .14s;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.btn:active { transform: scale(.98); }
+
+.btn-white {
+  background: #fff; color: var(--navy);
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+.btn-white:hover { background: var(--grey-100); }
+
+.btn-navy {
+  background: var(--navy); color: #fff;
+}
+.btn-navy:hover { background: var(--navy-dark); }
+
+.btn-ghost {
+  background: rgba(255,255,255,.12); color: #fff;
+  border: 1px solid rgba(255,255,255,.22);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+.btn-outline {
+  background: transparent; color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+.btn-outline:hover { background: var(--navy); color: #fff; }
+
+.btn-add {
+  background: var(--grey-50); color: var(--navy);
+  border: 1.5px dashed var(--grey-300);
+  font-weight: 500;
+}
+.btn-add:hover { background: var(--grey-100); border-color: var(--navy); }
+
+.btn-icon-remove {
+  background: var(--red-light); color: var(--red);
+  padding: 5px 9px; font-size: 12px;
+  border: none; border-radius: 5px; cursor: pointer;
+  transition: background .14s;
+  font-family: inherit;
+}
+.btn-icon-remove:hover { background: #fecaca; }
+
+.btn-lg { padding: 10px 22px; font-size: 14px; }
+
+/* ── MAIN LAYOUT ────────────────────────────────────────── */
+.main-content {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ── SECTION CARDS ──────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--grey-200);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.card-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.card-header h2 {
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .8px; text-transform: uppercase;
+}
+
+.card-header-badge {
+  font-size: 12px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  padding: 2px 10px;
+  letter-spacing: .3px;
+}
+
+.card-body { padding: 20px; }
+
+/* ── FORM ELEMENTS ──────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.col-span-2 { grid-column: span 2; }
+.col-span-full { grid-column: 1 / -1; }
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+
+.form-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .55px;
+  color: var(--grey-600);
+}
+
+.form-label .optional {
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: var(--grey-400); font-size: 11px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1.5px solid var(--grey-300);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--grey-800);
+  background: #fff;
+  font-family: inherit;
+  transition: border-color .15s, box-shadow .15s;
+  -webkit-appearance: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(27,58,107,.1);
+}
+
+input:disabled { background: var(--grey-100); color: var(--grey-400); cursor: not-allowed; }
+
+textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+
+.checkbox-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 4px;
+}
+.checkbox-row input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.checkbox-row label {
+  font-size: 13px; font-weight: 500;
+  color: var(--grey-800);
+  cursor: pointer;
+}
+
+/* ── LINE ITEMS ─────────────────────────────────────────── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.items-table {
+  width: 100%; border-collapse: collapse;
+  min-width: 580px;
+}
+
+.items-table thead th {
+  background: var(--grey-100);
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px;
+  color: var(--grey-600);
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 2px solid var(--grey-200);
+  white-space: nowrap;
+}
+
+.items-table thead th.th-right { text-align: right; }
+
+.th-desc  { min-width: 200px; }
+.th-qty   { width: 78px; }
+.th-unit  { width: 118px; }
+.th-price { width: 114px; }
+.th-total { width: 110px; }
+.th-del   { width: 46px; }
+
+.items-table tbody tr:hover td { background: var(--grey-50); }
+
+.items-table tbody td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--grey-200);
+  vertical-align: middle;
+}
+
+.items-table tbody td input,
+.items-table tbody td select {
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+
+.items-table tbody td input:hover,
+.items-table tbody td select:hover {
+  border-color: var(--grey-300);
+}
+
+.items-table tbody td input:focus,
+.items-table tbody td select:focus {
+  border-color: var(--navy);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(27,58,107,.08);
+}
+
+.td-total {
+  font-weight: 700; color: var(--navy);
+  text-align: right; padding-right: 12px !important;
+  font-size: 14px;
+}
+
+.td-del { text-align: center; }
+
+.add-row-area { padding: 12px 0 4px; }
+
+/* ── TOTALS ─────────────────────────────────────────────── */
+.totals-outer {
+  display: flex; justify-content: flex-end;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--grey-200);
+  margin-top: 4px;
+}
+
+.totals-box {
+  width: 300px;
+  border: 1px solid var(--grey-200);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.totals-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--grey-200);
+}
+
+.totals-row:last-child { border-bottom: none; }
+
+.totals-label { font-size: 13px; color: var(--grey-600); display: flex; align-items: center; gap: 8px; }
+.totals-value { font-size: 14px; font-weight: 600; color: var(--grey-800); }
+
+.totals-row.grand {
+  background: var(--navy); border-bottom: none;
+}
+.totals-row.grand .totals-label { color: rgba(255,255,255,.8); font-size: 14px; font-weight: 600; }
+.totals-row.grand .totals-value { color: #fff; font-size: 18px; font-weight: 800; }
+
+.hst-toggle { accent-color: #fff; width: 14px; height: 14px; cursor: pointer; }
+
+/* ── TERMS ──────────────────────────────────────────────── */
+.terms-field {
+  min-height: 160px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--grey-600);
+}
+
+/* ── NOTIFICATION TOAST ─────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--green); color: #fff;
+  padding: 10px 18px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-md);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform .28s cubic-bezier(.34,1.56,.64,1), opacity .22s;
+  z-index: 9999;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ═══════════════════════════════════════════════════════════
+   PRINT PREVIEW VIEW
+═══════════════════════════════════════════════════════════ */
+#print-view { display: none; }
+
+.preview-controls {
+  max-width: 920px; margin: 0 auto;
+  padding: 20px 16px 16px;
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+}
+
+.preview-hint {
+  margin-left: auto;
+  font-size: 12px; color: var(--grey-400);
+}
+
+/* Print document */
+.doc {
+  max-width: 920px; margin: 0 auto 40px;
+  padding: 0 16px;
+}
+
+.doc-inner {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--grey-200);
+  overflow: hidden;
+}
+
+/* Letterhead */
+.doc-letterhead {
+  background: var(--navy);
+  color: #fff;
+  padding: 36px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.lh-company h2 {
+  font-size: 22px; font-weight: 800;
+  letter-spacing: -.4px;
+  line-height: 1.2;
+}
+
+.lh-company-meta {
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: .78;
+  line-height: 1.75;
+}
+
+.lh-proposal { text-align: right; flex-shrink: 0; }
+
+.lh-proposal-word {
+  font-size: 30px; font-weight: 200;
+  letter-spacing: 4px; text-transform: uppercase;
+  opacity: .9;
+}
+
+.lh-proposal-meta {
+  margin-top: 8px;
+  font-size: 13px; opacity: .75;
+  line-height: 1.8;
+}
+
+.lh-proposal-meta strong { font-weight: 700; opacity: 1; }
+
+/* Document body */
+.doc-body { padding: 36px 44px; }
+
+.doc-section { margin-bottom: 28px; }
+
+.doc-section-title {
+  font-size: 10.5px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1.1px;
+  color: var(--navy);
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--navy);
+  margin-bottom: 14px;
+}
+
+/* Client grid */
+.doc-client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.doc-field-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px;
+  color: var(--grey-400);
+  margin-bottom: 3px;
+}
+
+.doc-field-value {
+  font-size: 14px; color: var(--grey-800); line-height: 1.5;
+}
+
+/* Scope block */
+.doc-scope {
+  background: var(--grey-50);
+  border-left: 4px solid var(--navy);
+  padding: 14px 18px;
+  font-size: 14px; line-height: 1.8;
+  color: var(--grey-800);
+  white-space: pre-wrap;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Items table in doc */
+.doc-items-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+
+.doc-items-table thead th {
+  background: var(--navy); color: #fff;
+  padding: 10px 13px;
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px;
+  text-align: left;
+}
+.doc-items-table thead th.r { text-align: right; }
+
+.doc-items-table tbody td {
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--grey-200);
+  vertical-align: top;
+  font-size: 13px;
+}
+
+.doc-items-table tbody tr:nth-child(even) td {
+  background: var(--grey-50);
+}
+
+.doc-items-table .r { text-align: right; }
+.doc-items-table .td-item-total { font-weight: 700; }
+
+/* Doc totals */
+.doc-totals-outer { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+.doc-totals-box {
+  min-width: 270px;
+  border: 1px solid var(--grey-200);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.doc-totals-row {
+  display: flex; justify-content: space-between;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--grey-200);
+  font-size: 14px;
+}
+
+.doc-totals-row:last-child { border-bottom: none; }
+.doc-totals-row.doc-grand {
+  background: var(--navy); color: #fff;
+  font-weight: 800; font-size: 16px;
+}
+
+/* Terms */
+.doc-terms {
+  font-size: 12px;
+  color: var(--grey-600);
+  line-height: 1.85;
+  background: var(--grey-50);
+  padding: 16px 18px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  border: 1px solid var(--grey-200);
+}
+
+/* Signature */
+.doc-signature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--grey-200);
+}
+
+.sig-block {}
+
+.sig-line {
+  border-bottom: 1.5px solid var(--grey-800);
+  height: 42px;
+  margin-bottom: 6px;
+}
+
+.sig-caption {
+  font-size: 12px; color: var(--grey-400);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRINT MEDIA
+═══════════════════════════════════════════════════════════ */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body { background: #fff; }
+
+  .app-header,
+  #edit-view,
+  .preview-controls { display: none !important; }
+
+  #print-view { display: block !important; }
+
+  .doc { padding: 0; max-width: 100%; margin: 0; }
+  .doc-inner { border-radius: 0; box-shadow: none; border: none; }
+
+  .doc-letterhead { padding: 28px 36px; }
+  .doc-body { padding: 28px 36px; }
+
+  .doc-items-table tbody tr:nth-child(even) td { background: #f8fafc !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 700px) {
+  .app-header { padding: 0 14px; }
+  .header-brand-text h1 { font-size: 14px; }
+  .header-brand-text p { display: none; }
+  .save-status { display: none; }
+  .btn { padding: 7px 12px; font-size: 12px; }
+
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr; }
+  .col-span-2 { grid-column: auto; }
+
+  .doc-letterhead { flex-direction: column; padding: 24px 20px; }
+  .lh-proposal { text-align: left; }
+  .doc-body { padding: 20px; }
+  .doc-client-grid { grid-template-columns: 1fr; gap: 14px; }
+  .doc-signature { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     APP HEADER
+═══════════════════════════════════════════════════════ -->
+<header class="app-header" id="app-header">
+  <div class="header-brand">
+    <div class="header-brand-icon">🔧</div>
+    <div class="header-brand-text">
+      <h1>ProQuote</h1>
+      <p>HVAC &amp; Plumbing · Ontario, Canada</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="save-status" id="save-status"></span>
+    <button class="btn btn-ghost" onclick="saveContractor(true)">Save Info</button>
+    <button class="btn btn-white btn-lg" onclick="showPrintView()">📄 Print Proposal</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     EDIT VIEW
+═══════════════════════════════════════════════════════ -->
+<div id="edit-view">
+<div class="main-content">
+
+  <!-- CONTRACTOR INFO -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Your Business Information</h2>
+      <span class="card-header-badge">Saved to this device</span>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Business Name</label>
+          <input type="text" id="c-biz-name" placeholder="e.g. Apex HVAC Services Inc.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contractor Name</label>
+          <input type="text" id="c-contractor-name" placeholder="e.g. John Smith">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" id="c-phone" placeholder="(416) 555-0100">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="c-email" placeholder="info@apexhvac.ca">
+        </div>
+        <div class="form-group">
+          <label class="form-label">License # <span class="optional">(optional)</span></label>
+          <input type="text" id="c-license" placeholder="e.g. TSSA-ON-12345">
+        </div>
+        <div class="form-group col-span-2">
+          <label class="form-label">Business Address</label>
+          <input type="text" id="c-address" placeholder="123 Industrial Blvd, Toronto, ON M5V 3A1">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPOSAL DETAILS -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Proposal Details</h2>
+      <span class="card-header-badge" id="header-proposal-num">Proposal #—</span>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Proposal #</label>
+          <input type="text" id="p-number" placeholder="1001">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="p-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Client Name</label>
+          <input type="text" id="p-client-name" placeholder="e.g. Sarah Johnson">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Client Address</label>
+          <input type="text" id="p-client-address" placeholder="456 Elm St, Mississauga, ON L5B 2C1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Job Site Address</label>
+          <input type="text" id="p-site-address" placeholder="Enter address or use checkbox below">
+        </div>
+        <div class="form-group" style="justify-content:flex-end;padding-bottom:2px;">
+          <div class="checkbox-row">
+            <input type="checkbox" id="same-address" onchange="toggleSameAddress()">
+            <label for="same-address">Same as client address</label>
+          </div>
+        </div>
+        <div class="form-group col-span-full">
+          <label class="form-label">Job Description / Scope of Work</label>
+          <textarea id="p-description" rows="4" placeholder="Describe the full scope of work to be performed, including specific equipment, materials, and any relevant site conditions…"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINE ITEMS -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Line Items</h2>
+    </div>
+    <div class="card-body" style="padding-bottom:8px;">
+      <div class="table-scroll">
+        <table class="items-table" id="items-table">
+          <thead>
+            <tr>
+              <th class="th-desc">Description</th>
+              <th class="th-qty">Qty</th>
+              <th class="th-unit">Unit</th>
+              <th class="th-price th-right">Unit Price</th>
+              <th class="th-total th-right">Total</th>
+              <th class="th-del"></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+      <div class="add-row-area">
+        <button class="btn btn-add" onclick="addRow()">+ Add Line Item</button>
+      </div>
+    </div>
+    <div class="card-body" style="padding-top:0;">
+      <div class="totals-outer">
+        <div class="totals-box">
+          <div class="totals-row">
+            <span class="totals-label">Subtotal</span>
+            <span class="totals-value" id="t-subtotal">$0.00</span>
+          </div>
+          <div class="totals-row">
+            <span class="totals-label">
+              <input type="checkbox" class="hst-toggle" id="hst-on" checked onchange="recalc()">
+              <label for="hst-on" style="cursor:pointer;color:inherit;">HST (13%)</label>
+            </span>
+            <span class="totals-value" id="t-hst">$0.00</span>
+          </div>
+          <div class="totals-row grand">
+            <span class="totals-label">Grand Total</span>
+            <span class="totals-value" id="t-grand">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div class="card">
+    <div class="card-header">
+      <h2>Terms &amp; Conditions</h2>
+      <span class="card-header-badge">Editable</span>
+    </div>
+    <div class="card-body">
+      <textarea class="terms-field" id="p-terms"></textarea>
+    </div>
+  </div>
+
+</div><!-- /main-content -->
+</div><!-- /edit-view -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PRINT / PREVIEW VIEW
+═══════════════════════════════════════════════════════ -->
+<div id="print-view">
+  <div class="preview-controls">
+    <button class="btn btn-navy" onclick="showEditView()">← Back to Edit</button>
+    <button class="btn btn-outline btn-lg" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <span class="preview-hint">Tip: choose "Save as PDF" in your print dialog</span>
+  </div>
+  <div class="doc">
+    <div class="doc-inner" id="doc-inner">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+"use strict";
+
+/* ── CONSTANTS ─────────────────────────────────────────── */
+const LS_CONTRACTOR = "proquote_contractor_v1";
+const LS_LAST_NUM   = "proquote_last_num_v1";
+
+const DEFAULT_TERMS =
+`1. Payment is due within 30 days of invoice date.
+2. Overdue accounts are subject to a 1.5% monthly interest charge (18% per annum).
+3. This quote is valid for 30 days from the date issued.
+4. All work will be performed in accordance with the Ontario Building Code and all applicable provincial and municipal regulations.
+5. The contractor is not responsible for hidden or concealed conditions (including asbestos, mould, or pre-existing deficiencies) that may affect the scope or cost of work.
+6. Any changes to the agreed scope of work require written approval from both parties prior to commencement and may result in additional charges.
+7. Client is responsible for ensuring safe and unobstructed site access during all scheduled work hours.
+8. All materials supplied remain the property of the contractor until payment is received in full.`;
+
+/* ── INIT ──────────────────────────────────────────────── */
+window.addEventListener("DOMContentLoaded", () => {
+  loadContractor();
+  initProposal();
+  addRow();
+
+  /* Live proposal number sync */
+  document.getElementById("p-number").addEventListener("input", () => {
+    const v = document.getElementById("p-number").value.trim();
+    document.getElementById("header-proposal-num").textContent = "Proposal #" + (v || "—");
+  });
+
+  /* Auto-save contractor on blur */
+  ["c-biz-name","c-contractor-name","c-phone","c-email","c-license","c-address"]
+    .forEach(id => document.getElementById(id).addEventListener("blur", () => saveContractor(false)));
+});
+
+/* ── CONTRACTOR STORAGE ────────────────────────────────── */
+function loadContractor() {
+  try {
+    const d = JSON.parse(localStorage.getItem(LS_CONTRACTOR) || "{}");
+    if (d.bizName)    document.getElementById("c-biz-name").value         = d.bizName;
+    if (d.contractorName) document.getElementById("c-contractor-name").value = d.contractorName;
+    if (d.phone)      document.getElementById("c-phone").value            = d.phone;
+    if (d.email)      document.getElementById("c-email").value            = d.email;
+    if (d.license)    document.getElementById("c-license").value          = d.license;
+    if (d.address)    document.getElementById("c-address").value          = d.address;
+  } catch(e) {}
+}
+
+function saveContractor(showToast) {
+  const d = {
+    bizName:        val("c-biz-name"),
+    contractorName: val("c-contractor-name"),
+    phone:          val("c-phone"),
+    email:          val("c-email"),
+    license:        val("c-license"),
+    address:        val("c-address"),
+  };
+  localStorage.setItem(LS_CONTRACTOR, JSON.stringify(d));
+  updateSaveStatus();
+  if (showToast) toast("Business information saved!");
+}
+
+function updateSaveStatus() {
+  const el = document.getElementById("save-status");
+  el.textContent = "✓ Saved";
+  setTimeout(() => { el.textContent = ""; }, 2400);
+}
+
+/* ── PROPOSAL INIT ─────────────────────────────────────── */
+function initProposal() {
+  /* Auto-increment */
+  const last = parseInt(localStorage.getItem(LS_LAST_NUM) || "1000", 10);
+  const next = last + 1;
+  localStorage.setItem(LS_LAST_NUM, String(next));
+  document.getElementById("p-number").value = next;
+  document.getElementById("header-proposal-num").textContent = "Proposal #" + next;
+
+  /* Today's date */
+  const t = new Date();
+  document.getElementById("p-date").value =
+    t.getFullYear() + "-" +
+    String(t.getMonth() + 1).padStart(2,"0") + "-" +
+    String(t.getDate()).padStart(2,"0");
+
+  /* Default terms */
+  document.getElementById("p-terms").value = DEFAULT_TERMS;
+}
+
+/* ── ADDRESS TOGGLE ────────────────────────────────────── */
+function toggleSameAddress() {
+  const checked = document.getElementById("same-address").checked;
+  const siteField = document.getElementById("p-site-address");
+
+  if (checked) {
+    siteField.value = val("p-client-address");
+    siteField.disabled = true;
+    document.getElementById("p-client-address").addEventListener("input", mirrorAddress);
+  } else {
+    siteField.disabled = false;
+    document.getElementById("p-client-address").removeEventListener("input", mirrorAddress);
+  }
+}
+
+function mirrorAddress() {
+  document.getElementById("p-site-address").value = val("p-client-address");
+}
+
+/* ── LINE ITEMS ────────────────────────────────────────── */
+let rowSeq = 0;
+
+function addRow() {
+  rowSeq++;
+  const id = rowSeq;
+  const tr = document.createElement("tr");
+  tr.id = "row-" + id;
+  tr.innerHTML = `
+    <td><input type="text" placeholder="Description of work or material" style="min-width:195px;width:100%"></td>
+    <td><input type="number" value="1" min="0" step="any" style="width:70px;text-align:center" oninput="recalc()"></td>
+    <td>
+      <select style="width:112px">
+        <option value="hrs">Hours</option>
+        <option value="ea">Each</option>
+        <option value="lin ft">Linear ft</option>
+        <option value="sq ft">Sq ft</option>
+        <option value="lump sum">Lump sum</option>
+      </select>
+    </td>
+    <td><input type="number" value="" min="0" step="0.01" placeholder="0.00" style="width:108px;text-align:right" oninput="recalc()"></td>
+    <td class="td-total" id="rt-${id}">$0.00</td>
+    <td class="td-del"><button class="btn-icon-remove" onclick="removeRow('row-${id}')" title="Remove row">✕</button></td>
+  `;
+  document.getElementById("items-body").appendChild(tr);
+  recalc();
+}
+
+function removeRow(id) {
+  const el = document.getElementById(id);
+  if (el) { el.remove(); recalc(); }
+}
+
+function getRows() {
+  return Array.from(document.querySelectorAll("#items-body tr"));
+}
+
+function rowData(tr) {
+  const inputs = tr.querySelectorAll("input");
+  const sel    = tr.querySelector("select");
+  return {
+    desc:  inputs[0] ? inputs[0].value.trim() : "",
+    qty:   parseFloat(inputs[1] ? inputs[1].value : 0) || 0,
+    unit:  sel ? sel.value : "",
+    price: parseFloat(inputs[2] ? inputs[2].value : 0) || 0,
+    get total() { return this.qty * this.price; },
+  };
+}
+
+function recalc() {
+  let sub = 0;
+  getRows().forEach(tr => {
+    const d = rowData(tr);
+    const cell = tr.querySelector("[id^='rt-']");
+    if (cell) cell.textContent = fmt(d.total);
+    sub += d.total;
+  });
+
+  const hst   = document.getElementById("hst-on").checked ? sub * 0.13 : 0;
+  const grand = sub + hst;
+
+  document.getElementById("t-subtotal").textContent = fmt(sub);
+  document.getElementById("t-hst").textContent      = fmt(hst);
+  document.getElementById("t-grand").textContent    = fmt(grand);
+}
+
+/* ── PRINT / PREVIEW VIEW ──────────────────────────────── */
+function showPrintView() {
+  const c = contractorObj();
+  const pNum   = val("p-number");
+  const pDate  = val("p-date");
+  const cName  = val("p-client-name");
+  const cAddr  = val("p-client-address");
+  const site   = val("p-site-address");
+  const sameAs = document.getElementById("same-address").checked;
+  const desc   = val("p-description");
+  const terms  = val("p-terms");
+  const hstOn  = document.getElementById("hst-on").checked;
+
+  const items  = getRows().map(rowData).filter(d => d.desc || d.price > 0);
+  const sub    = items.reduce((s,d) => s + d.total, 0);
+  const hst    = hstOn ? sub * 0.13 : 0;
+  const grand  = sub + hst;
+
+  /* License line */
+  const licLine = c.license ? `\nLic: ${esc(c.license)}` : "";
+
+  /* Contractor contact block */
+  const parts = [];
+  if (c.contractorName) parts.push(esc(c.contractorName));
+  if (c.address)        parts.push(esc(c.address));
+  const contactLine = [
+    c.phone ? esc(c.phone) : "",
+    c.email ? esc(c.email) : "",
+  ].filter(Boolean).join(" &nbsp;·&nbsp; ");
+  if (contactLine) parts.push(contactLine);
+  if (c.license)   parts.push("Lic: " + esc(c.license));
+
+  /* Items rows */
+  const itemRows = items.length
+    ? items.map((d,i) => `
+        <tr>
+          <td>${esc(d.desc)}</td>
+          <td class="r">${numFmt(d.qty)}</td>
+          <td>${esc(d.unit)}</td>
+          <td class="r">${fmt(d.price)}</td>
+          <td class="r td-item-total">${fmt(d.total)}</td>
+        </tr>`).join("")
+    : `<tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:18px 0;font-style:italic">No line items added</td></tr>`;
+
+  /* HST row in doc totals */
+  const hstRow = hstOn
+    ? `<div class="doc-totals-row"><span>HST (13%)</span><span>${fmt(hst)}</span></div>`
+    : "";
+
+  /* Site address display */
+  const siteDisplay = (sameAs || site === cAddr && cAddr)
+    ? `<em style="color:#94a3b8">Same as client address</em>`
+    : esc(site || "—");
+
+  document.getElementById("doc-inner").innerHTML = `
+    <div class="doc-letterhead">
+      <div class="lh-company">
+        <h2>${esc(c.bizName || "Your Business Name")}</h2>
+        <div class="lh-company-meta">${parts.join("<br>") || "&nbsp;"}</div>
+      </div>
+      <div class="lh-proposal">
+        <div class="lh-proposal-word">Proposal</div>
+        <div class="lh-proposal-meta">
+          <strong>#${esc(pNum)}</strong><br>
+          ${fmtDate(pDate)}
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-body">
+
+      <div class="doc-section">
+        <div class="doc-section-title">Client Information</div>
+        <div class="doc-client-grid">
+          <div>
+            <div class="doc-field-label">Client Name</div>
+            <div class="doc-field-value">${esc(cName) || "—"}</div>
+          </div>
+          <div>
+            <div class="doc-field-label">Billing Address</div>
+            <div class="doc-field-value">${esc(cAddr) || "—"}</div>
+          </div>
+          <div>
+            <div class="doc-field-label">Job Site Address</div>
+            <div class="doc-field-value">${siteDisplay}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Scope of Work</div>
+        <div class="doc-scope">${esc(desc) || "<em style='color:#94a3b8'>No description provided.</em>"}</div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Itemized Work &amp; Materials</div>
+        <table class="doc-items-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="r">Qty</th>
+              <th>Unit</th>
+              <th class="r">Unit Price</th>
+              <th class="r">Total</th>
+            </tr>
+          </thead>
+          <tbody>${itemRows}</tbody>
+        </table>
+        <div class="doc-totals-outer">
+          <div class="doc-totals-box">
+            <div class="doc-totals-row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
+            ${hstRow}
+            <div class="doc-totals-row doc-grand"><span>Grand Total</span><span>${fmt(grand)}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-section-title">Terms &amp; Conditions</div>
+        <div class="doc-terms">${esc(terms)}</div>
+      </div>
+
+      <div class="doc-signature">
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-caption">Accepted by: _________________________</div>
+        </div>
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-caption">Date: _________________________</div>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById("edit-view").style.display  = "none";
+  document.getElementById("print-view").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function showEditView() {
+  document.getElementById("edit-view").style.display  = "block";
+  document.getElementById("print-view").style.display = "none";
+}
+
+/* ── HELPERS ───────────────────────────────────────────── */
+function val(id) {
+  return (document.getElementById(id)?.value || "").trim();
+}
+
+function contractorObj() {
+  return {
+    bizName:        val("c-biz-name"),
+    contractorName: val("c-contractor-name"),
+    phone:          val("c-phone"),
+    email:          val("c-email"),
+    license:        val("c-license"),
+    address:        val("c-address"),
+  };
+}
+
+function fmt(n) {
+  return "$" + (n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function numFmt(n) {
+  return n % 1 === 0 ? String(n) : n.toFixed(2);
+}
+
+function fmtDate(s) {
+  if (!s) return "—";
+  const [y,m,d] = s.split("-");
+  const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return mo[parseInt(m,10)-1] + " " + parseInt(d,10) + ", " + y;
+}
+
+function esc(str) {
+  if (!str) return "";
+  return str
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2600);
+}
+</script>
+</body>
+</html>
